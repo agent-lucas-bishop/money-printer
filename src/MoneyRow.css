@@ -1,0 +1,243 @@
+.money-row {
+  padding: 1rem 1.5rem 0.5rem;
+  border-bottom: 1px solid rgba(46, 204, 113, 0.1);
+  background: var(--bg-row);
+  transition: background 0.3s;
+}
+
+.money-row:nth-child(even) {
+  background: var(--bg-row-alt);
+}
+
+.money-row:hover {
+  background: rgba(46, 204, 113, 0.05);
+}
+
+.row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.row-label-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.category-badge {
+  font-size: 0.55rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.row-label {
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.row-rate {
+  color: var(--green-light);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.row-counter {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.counter-value {
+  display: block;
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  font-weight: 700;
+  color: var(--green-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-label {
+  font-size: 0.6rem;
+  color: var(--text-dim);
+}
+
+/* Track */
+.track {
+  height: 60px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.2);
+  margin-bottom: 0.5rem;
+}
+
+.bill-strip {
+  display: flex;
+  gap: 8px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  animation: scroll-bills linear infinite;
+  will-change: transform;
+}
+
+@keyframes scroll-bills {
+  0% {
+    transform: translateY(-50%) translateX(-50%);
+  }
+  100% {
+    transform: translateY(-50%) translateX(100vw);
+  }
+}
+
+/* Bills */
+.bill {
+  flex-shrink: 0;
+}
+
+.bill.single .bill-inner {
+  width: 56px;
+  height: 28px;
+  background: linear-gradient(135deg, #3d7a2a, #2d5a1e);
+  border: 1.5px solid var(--bill-border);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.bill-dollar {
+  font-size: 0.9rem;
+  color: var(--money-green);
+  font-weight: 700;
+}
+
+.bill-denom {
+  font-size: 0.65rem;
+  color: var(--money-green);
+}
+
+/* $100 bill — slightly different color */
+.bill.single .bill-inner:has(.bill-denom) {
+  background: linear-gradient(135deg, #2a5a7a, #1e3d5a);
+  border-color: #4a7a9a;
+}
+
+/* Stack */
+.bill.stack .bill-inner {
+  width: 48px;
+  height: 36px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stack-layer {
+  position: absolute;
+  width: 44px;
+  height: 22px;
+  background: linear-gradient(135deg, #3d7a2a, #2d5a1e);
+  border: 1px solid var(--bill-border);
+  border-radius: 2px;
+}
+
+.stack-layer.l1 { bottom: 0; left: 2px; }
+.stack-layer.l2 { bottom: 4px; left: 1px; }
+.stack-layer.l3 { bottom: 8px; left: 0; }
+
+.bill.stack .bill-text {
+  position: relative;
+  z-index: 2;
+  font-size: 0.5rem;
+  color: var(--green-accent);
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Pallet */
+.bill.pallet .bill-inner {
+  width: 56px;
+  height: 44px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pallet-base {
+  position: absolute;
+  bottom: 0;
+  width: 52px;
+  height: 6px;
+  background: #8B6914;
+  border-radius: 2px;
+}
+
+.pallet-stack {
+  position: absolute;
+  width: 46px;
+  height: 10px;
+  background: linear-gradient(135deg, #3d7a2a, #2d5a1e);
+  border: 1px solid var(--bill-border);
+  border-radius: 1px;
+}
+
+.pallet-stack:first-of-type { bottom: 6px; }
+.pallet-stack.s2 { bottom: 16px; width: 44px; }
+.pallet-stack.s3 { bottom: 26px; width: 42px; }
+
+.bill.pallet .bill-text {
+  position: relative;
+  z-index: 2;
+  font-size: 0.45rem;
+  color: var(--gold);
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .money-row {
+    padding: 0.75rem 1rem 0.25rem;
+  }
+
+  .row-header {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .row-counter {
+    text-align: left;
+  }
+
+  .track {
+    height: 48px;
+  }
+
+  .bill.single .bill-inner {
+    width: 44px;
+    height: 22px;
+  }
+
+  .bill.stack .bill-inner {
+    width: 38px;
+    height: 30px;
+  }
+
+  .bill.pallet .bill-inner {
+    width: 46px;
+    height: 36px;
+  }
+}

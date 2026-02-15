@@ -1,0 +1,38 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-dark: #0a1f0a;
+  --bg-row: #0d2b0d;
+  --bg-row-alt: #0f3010;
+  --green-light: #2ecc71;
+  --green-mid: #1a7a3a;
+  --green-dim: #145a28;
+  --green-accent: #4ae879;
+  --money-green: #85bb65;
+  --text-primary: #e8f5e9;
+  --text-secondary: #a5d6a7;
+  --text-dim: #5a8a5a;
+  --bill-face: #2d5a1e;
+  --bill-border: #4a8a35;
+  --gold: #ffd700;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
